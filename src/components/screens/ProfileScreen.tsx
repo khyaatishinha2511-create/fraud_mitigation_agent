@@ -7,7 +7,7 @@ import { AppBar } from "@/components/AppBar";
 import { BottomNav } from "@/components/BottomNav";
 
 export function ProfileScreen() {
-  const { resetPin, lock } = useAppStore();
+  const { resetPin } = useAppStore();
   const { data: profile, isLoading } = useProfile();
   const upsert = useUpsertProfile();
 
@@ -17,6 +17,7 @@ export function ProfileScreen() {
 
   useEffect(() => {
     if (profile) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setFullName(profile.full_name ?? "");
       setMobile(profile.mobile ?? "");
       setSchool(profile.school ?? "");
@@ -30,19 +31,6 @@ export function ProfileScreen() {
       mobile: mobile.trim() || null,
       school: school.trim() || null,
     });
-  }
-
-  async function deleteProfile() {
-    if (!profile) return;
-    if (!confirm("Delete your profile? This cannot be undone.")) return;
-    // Just clear local fields and remove the row
-    const { supabase } = await import("@/lib/supabase");
-    await supabase.from("profile").delete().eq("id", profile.id);
-    setFullName("");
-    setMobile("");
-    setSchool("");
-    // Refetch
-    window.location.reload();
   }
 
   return (
@@ -102,39 +90,15 @@ export function ProfileScreen() {
           )}
         </div>
 
-        {/* Danger zone */}
-        <div className="mt-6 bg-[var(--color-error-container)]/30 border border-[var(--color-error)]/30 rounded-xl p-4">
-          <h3 className="font-[family-name:var(--font-manrope)] text-[16px] font-semibold text-[var(--color-error)] mb-2">
-            Danger Zone
-          </h3>
-          <p className="font-[family-name:var(--font-work-sans)] text-[13px] text-[var(--color-on-surface-variant)] mb-3">
-            Reset PIN or sign out of TeachEasy on this device.
-          </p>
-          <div className="flex gap-2 flex-wrap">
-            <button
-              onClick={lock}
-              className="flex items-center gap-2 px-4 py-2 bg-[var(--color-surface-container-highest)] text-[var(--color-primary)] rounded-lg font-[family-name:var(--font-work-sans)] text-[12px] font-medium tracking-wider hover:bg-[var(--color-secondary-container)] active:scale-95"
-            >
-              <span className="material-symbols-outlined text-base">lock</span>
-              Lock App
-            </button>
-            <button
-              onClick={resetPin}
-              className="flex items-center gap-2 px-4 py-2 bg-[var(--color-error-container)] text-[var(--color-on-error-container)] rounded-lg font-[family-name:var(--font-work-sans)] text-[12px] font-medium tracking-wider active:scale-95"
-            >
-              <span className="material-symbols-outlined text-base">key_off</span>
-              Reset PIN
-            </button>
-            {profile && (
-              <button
-                onClick={deleteProfile}
-                className="flex items-center gap-2 px-4 py-2 bg-[var(--color-error)] text-[var(--color-on-error)] rounded-lg font-[family-name:var(--font-work-sans)] text-[12px] font-medium tracking-wider active:scale-95"
-              >
-                <span className="material-symbols-outlined text-base">delete</span>
-                Delete Profile
-              </button>
-            )}
-          </div>
+        {/* Reset PIN */}
+        <div className="mt-6 flex justify-end">
+          <button
+            onClick={resetPin}
+            className="flex items-center gap-2 px-4 py-2 bg-[var(--color-surface-container-highest)] text-[var(--color-primary)] rounded-lg font-[family-name:var(--font-work-sans)] text-[12px] font-medium tracking-wider hover:bg-[var(--color-secondary-container)] active:scale-95"
+          >
+            <span className="material-symbols-outlined text-base">key_off</span>
+            Reset PIN
+          </button>
         </div>
       </main>
       <BottomNav />
