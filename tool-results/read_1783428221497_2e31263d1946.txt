@@ -1,0 +1,534 @@
+     1→<!DOCTYPE html>
+     2→
+     3→<html class="light" lang="en"><head>
+     4→<meta charset="utf-8"/>
+     5→<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+     6→<title>TeachEasy - Homework Management</title>
+     7→<!-- Google Fonts -->
+     8→<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+     9→<!-- Material Symbols -->
+    10→<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    11→<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    12→<!-- Tailwind CSS -->
+    13→<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    14→<script id="tailwind-config">
+    15→        tailwind.config = {
+    16→            darkMode: "class",
+    17→            theme: {
+    18→                extend: {
+    19→                    "colors": {
+    20→                        "on-error": "#ffffff",
+    21→                        "primary-container": "#006d5b",
+    22→                        "surface-container-low": "#eef4ff",
+    23→                        "error-container": "#ffdad6",
+    24→                        "secondary-container": "#a6f2cf",
+    25→                        "inverse-on-surface": "#eaf1ff",
+    26→                        "secondary-fixed-dim": "#8bd6b4",
+    27→                        "surface-bright": "#f8f9ff",
+    28→                        "secondary-fixed": "#a6f2cf",
+    29→                        "on-tertiary-fixed-variant": "#3d4947",
+    30→                        "background": "#f8f9ff",
+    31→                        "on-secondary-container": "#247155",
+    32→                        "error": "#ba1a1a",
+    33→                        "on-secondary": "#ffffff",
+    34→                        "on-primary-fixed": "#00201a",
+    35→                        "on-surface": "#121c28",
+    36→                        "on-error-container": "#93000a",
+    37→                        "primary-fixed-dim": "#81d6c0",
+    38→                        "surface-container-high": "#dfe9fa",
+    39→                        "primary-fixed": "#9df3dc",
+    40→                        "surface-container": "#e5eeff",
+    41→                        "tertiary-fixed-dim": "#bcc9c7",
+    42→                        "primary": "#005344",
+    43→                        "secondary": "#1b6b4f",
+    44→                        "on-tertiary-container": "#d1dfdc",
+    45→                        "on-tertiary-fixed": "#121e1c",
+    46→                        "on-primary-fixed-variant": "#005143",
+    47→                        "on-surface-variant": "#3e4945",
+    48→                        "tertiary-container": "#566361",
+    49→                        "on-secondary-fixed": "#002115",
+    50→                        "surface-tint": "#006b59",
+    51→                        "on-background": "#121c28",
+    52→                        "inverse-primary": "#81d6c0",
+    53→                        "surface-container-highest": "#d9e3f4",
+    54→                        "tertiary-fixed": "#d7e5e2",
+    55→                        "surface": "#f8f9ff",
+    56→                        "tertiary": "#3e4b49",
+    57→                        "on-secondary-fixed-variant": "#00513a",
+    58→                        "surface-dim": "#d1dbec",
+    59→                        "on-primary": "#ffffff",
+    60→                        "outline": "#6e7975",
+    61→                        "inverse-surface": "#27313e",
+    62→                        "surface-variant": "#d9e3f4"
+    63→                    },
+    64→                    "borderRadius": {
+    65→                        "DEFAULT": "0.25rem",
+    66→                        "lg": "0.5rem",
+    67→                        "xl": "0.75rem",
+    68→                        "full": "9999px"
+    69→                    },
+    70→                    "spacing": {
+    71→                        "stack-lg": "1.5rem",
+    72→                        "stack-sm": "0.5rem",
+    73→                        "margin-page": "1.25rem",
+    74→                        "stack-md": "1rem",
+    75→                        "gutter-grid": "1rem"
+    76→                    },
+    77→                    "fontFamily": {
+    78→                        "headline-lg": ["Manrope"],
+    79→                        "headline-md": ["Manrope"],
+    80→                        "pin-key": ["Manrope"],
+    81→                        "body-md": ["Work Sans"],
+    82→                        "body-lg": ["Work Sans"],
+    83→                        "headline-sm": ["Manrope"],
+    84→                        "label-md": ["Work Sans"]
+    85→                    },
+    86→                    "fontSize": {
+    87→                        "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+    88→                        "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+    89→                        "pin-key": ["24px", {"lineHeight": "32px", "fontWeight": "400"}],
+    90→                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+    91→                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+    92→                        "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+    93→                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+    94→                    }
+    95→                },
+    96→            },
+    97→        }
+    98→    </script>
+    99→<style>
+   100→        .material-symbols-outlined {
+   101→            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+   102→            display: inline-block;
+   103→            line-height: 1;
+   104→        }
+   105→        .hide-scrollbar::-webkit-scrollbar { display: none; }
+   106→        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+   107→        
+   108→        .transition-height {
+   109→            transition: max-height 0.3s ease-out, opacity 0.2s ease-out;
+   110→        }
+   111→
+   112→        .bento-card {
+   113→            background-color: #ffffff;
+   114→            border: 1px solid #D1FAE5;
+   115→            transition: transform 0.2s ease, box-shadow 0.2s ease;
+   116→        }
+   117→
+   118→        .bento-card:active {
+   119→            transform: scale(0.98);
+   120→        }
+   121→
+   122→        .status-pill {
+   123→            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+   124→        }
+   125→        
+   126→        /* Floating label simulation */
+   127→        .input-group input:focus + label,
+   128→        .input-group input:not(:placeholder-shown) + label {
+   129→            transform: translateY(-1.5rem) scale(0.85);
+   130→            color: #005344;
+   131→        }
+   132→
+   133→        .status-radio:checked + label {
+   134→            opacity: 1 !important;
+   135→            border-color: currentColor;
+   136→        }
+   137→    </style>
+   138→<style>
+   139→    body {
+   140→      min-height: max(884px, 100dvh);
+   141→    }
+   142→  </style>
+   143→</head>
+   144→<body class="bg-[#E6F4F1] min-h-screen font-body-md text-on-surface">
+   145→<!-- Top App Bar -->
+   146→<header class="fixed top-0 w-full bg-surface z-50 flex justify-between items-center px-margin-page h-16 border-b border-outline-variant">
+   147→<div class="flex items-center gap-4">
+   148→<button class="material-symbols-outlined text-primary active:scale-95 duration-150">arrow_back</button>
+   149→<h1 class="font-headline-md text-headline-md text-primary">TeachEasy</h1>
+   150→</div>
+   151→<div class="flex items-center gap-2">
+   152→<span class="material-symbols-outlined text-on-surface-variant hover:bg-secondary-container p-2 rounded-full transition-colors cursor-pointer">account_circle</span>
+   153→</div>
+   154→</header>
+   155→<!-- Main Content -->
+   156→<main class="pt-20 pb-24 px-margin-page max-w-2xl mx-auto">
+   157→<!-- Search Section -->
+   158→<section class="mb-stack-lg" id="class-search">
+   159→<div class="relative w-full h-12 bg-surface-container-lowest rounded-lg border border-outline-variant flex items-center px-4 shadow-sm">
+   160→<span class="material-symbols-outlined text-outline mr-3">search</span>
+   161→<input class="bg-transparent border-none focus:ring-0 w-full font-body-md text-on-surface placeholder:text-outline-variant" placeholder="Search your classes..." type="text"/>
+   162→<span class="material-symbols-outlined text-primary cursor-pointer hover:bg-secondary-container p-1 rounded transition-colors">filter_list</span>
+   163→</div>
+   164→</section>
+   165→<!-- Class List -->
+   166→<section class="space-y-stack-sm" id="classes">
+   167→<h2 class="font-headline-sm text-headline-sm text-primary mb-2">Current Classes</h2>
+   168→<!-- Class Card: UKG -->
+   169→<div class="class-container">
+   170→<button class="bento-card w-full rounded-xl p-4 flex items-center justify-between shadow-sm active:bg-secondary-container group" onclick="toggleStudentList('class-ukg')">
+   171→<div class="flex items-center gap-4">
+   172→<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+   173→<span class="material-symbols-outlined">child_care</span>
+   174→</div>
+   175→<div class="text-left">
+   176→<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">UKG</h3>
+   177→<p class="font-label-md text-label-md text-on-surface-variant">20 Students • No homework due</p>
+   178→</div>
+   179→</div>
+   180→<span class="material-symbols-outlined text-outline transition-transform duration-300" id="chevron-class-ukg">expand_more</span>
+   181→</button>
+   182→<div class="hidden mt-stack-sm bg-surface-container-lowest rounded-xl border border-outline-variant p-4 text-center text-on-surface-variant font-body-md" id="class-ukg">
+   183→                    Student list loading...
+   184→                </div>
+   185→</div>
+   186→<!-- Class Card: LKG -->
+   187→<div class="class-container">
+   188→<button class="bento-card w-full rounded-xl p-4 flex items-center justify-between shadow-sm active:bg-secondary-container group" onclick="toggleStudentList('class-lkg')">
+   189→<div class="flex items-center gap-4">
+   190→<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+   191→<span class="material-symbols-outlined">child_care</span>
+   192→</div>
+   193→<div class="text-left">
+   194→<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">LKG</h3>
+   195→<p class="font-label-md text-label-md text-on-surface-variant">18 Students • No homework due</p>
+   196→</div>
+   197→</div>
+   198→<span class="material-symbols-outlined text-outline transition-transform duration-300" id="chevron-class-lkg">expand_more</span>
+   199→</button>
+   200→<div class="hidden mt-stack-sm bg-surface-container-lowest rounded-xl border border-outline-variant p-4 text-center text-on-surface-variant font-body-md" id="class-lkg">
+   201→                    Student list loading...
+   202→                </div>
+   203→</div>
+   204→<!-- Class Card: 1st Grade -->
+   205→<div class="class-container">
+   206→<button class="bento-card w-full rounded-xl p-4 flex items-center justify-between shadow-sm active:bg-secondary-container group" onclick="toggleStudentList('class-1st')">
+   207→<div class="flex items-center gap-4">
+   208→<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+   209→<span class="material-symbols-outlined">looks_one</span>
+   210→</div>
+   211→<div class="text-left">
+   212→<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">1st Grade</h3>
+   213→<p class="font-label-md text-label-md text-on-surface-variant">24 Students • Homework Due: Friday</p>
+   214→</div>
+   215→</div>
+   216→<span class="material-symbols-outlined text-outline transition-transform duration-300" id="chevron-class-1st">expand_more</span>
+   217→</button>
+   218→<!-- Student List for 1st Grade (Hidden by default) -->
+   219→<div class="hidden transition-height overflow-hidden mt-stack-sm bg-surface-container-lowest rounded-xl border border-outline-variant" id="class-1st">
+   220→<!-- Student Search inside Class -->
+   221→<div class="p-4 border-b border-outline-variant bg-surface-bright">
+   222→<div class="relative w-full h-10 bg-white rounded-lg border border-outline-variant flex items-center px-3">
+   223→<span class="material-symbols-outlined text-outline text-sm mr-2">person_search</span>
+   224→<input class="text-sm bg-transparent border-none focus:ring-0 w-full font-body-md text-on-surface" placeholder="Filter students..." type="text"/>
+   225→</div>
+   226→</div>
+   227→<div class="divide-y divide-outline-variant">
+   228→<!-- Student Row 1 -->
+   229→<div class="p-4 flex flex-col gap-3">
+   230→<div class="flex items-center gap-3 mb-1">
+   231→<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-primary font-bold text-xs shrink-0">AA</div>
+   232→<span class="font-body-md text-on-surface font-medium">Aaron Anderson</span>
+   233→</div>
+   234→<div class="flex flex-col gap-2 pl-11">
+   235→<div class="flex gap-2 w-full">
+   236→<label class="flex-1 cursor-pointer">
+   237→<input class="sr-only status-radio" name="status-aaron" type="radio" value="submitted"/>
+   238→<div class="status-pill text-center py-1.5 rounded text-[11px] font-bold uppercase tracking-wider bg-primary-container text-on-primary-container border border-transparent opacity-40 hover:opacity-80">Submitted</div>
+   239→</label>
+   240→<label class="flex-1 cursor-pointer">
+   241→<input class="sr-only status-radio" name="status-aaron" type="radio" value="missing"/>
+   242→<div class="status-pill text-center py-1.5 rounded text-[11px] font-bold uppercase tracking-wider bg-error-container text-on-error-container border border-transparent opacity-40 hover:opacity-80">Missing</div>
+   243→</label>
+   244→<label class="flex-1 cursor-pointer">
+   245→<input class="sr-only status-radio" name="status-aaron" type="radio" value="late"/>
+   246→<div class="status-pill text-center py-1.5 rounded text-[11px] font-bold uppercase tracking-wider bg-tertiary-container text-on-tertiary-container border border-transparent opacity-40 hover:opacity-80">Late</div>
+   247→</label>
+   248→</div>
+   249→<textarea class="w-full text-sm p-2 bg-surface border border-outline-variant rounded focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none" placeholder="Remarks..." rows="1"></textarea>
+   250→</div>
+   251→</div>
+   252→<!-- Student Row 2 -->
+   253→<div class="p-4 flex flex-col gap-3">
+   254→<div class="flex items-center gap-3 mb-1">
+   255→<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-primary font-bold text-xs shrink-0">BM</div>
+   256→<span class="font-body-md text-on-surface font-medium">Bella Miller</span>
+   257→</div>
+   258→<div class="flex flex-col gap-2 pl-11">
+   259→<div class="flex gap-2 w-full">
+   260→<label class="flex-1 cursor-pointer">
+   261→<input checked="" class="sr-only status-radio" name="status-bella" type="radio" value="submitted"/>
+   262→<div class="status-pill text-center py-1.5 rounded text-[11px] font-bold uppercase tracking-wider bg-primary-container text-on-primary-container border border-transparent opacity-40 hover:opacity-80">Submitted</div>
+   263→</label>
+   264→<label class="flex-1 cursor-pointer">
+   265→<input class="sr-only status-radio" name="status-bella" type="radio" value="missing"/>
+   266→<div class="status-pill text-center py-1.5 rounded text-[11px] font-bold uppercase tracking-wider bg-error-container text-on-error-container border border-transparent opacity-40 hover:opacity-80">Missing</div>
+   267→</label>
+   268→<label class="flex-1 cursor-pointer">
+   269→<input class="sr-only status-radio" name="status-bella" type="radio" value="late"/>
+   270→<div class="status-pill text-center py-1.5 rounded text-[11px] font-bold uppercase tracking-wider bg-tertiary-container text-on-tertiary-container border border-transparent opacity-40 hover:opacity-80">Late</div>
+   271→</label>
+   272→</div>
+   273→<textarea class="w-full text-sm p-2 bg-surface border border-outline-variant rounded focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none" placeholder="Remarks..." rows="1">Excellent work.</textarea>
+   274→</div>
+   275→</div>
+   276→<!-- Student Row 3 -->
+   277→<div class="p-4 flex flex-col gap-3">
+   278→<div class="flex items-center gap-3 mb-1">
+   279→<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-primary font-bold text-xs shrink-0">CW</div>
+   280→<span class="font-body-md text-on-surface font-medium">Charlie Wright</span>
+   281→</div>
+   282→<div class="flex flex-col gap-2 pl-11">
+   283→<div class="flex gap-2 w-full">
+   284→<label class="flex-1 cursor-pointer">
+   285→<input class="sr-only status-radio" name="status-charlie" type="radio" value="submitted"/>
+   286→<div class="status-pill text-center py-1.5 rounded text-[11px] font-bold uppercase tracking-wider bg-primary-container text-on-primary-container border border-transparent opacity-40 hover:opacity-80">Submitted</div>
+   287→</label>
+   288→<label class="flex-1 cursor-pointer">
+   289→<input class="sr-only status-radio" name="status-charlie" type="radio" value="missing"/>
+   290→<div class="status-pill text-center py-1.5 rounded text-[11px] font-bold uppercase tracking-wider bg-error-container text-on-error-container border border-transparent opacity-40 hover:opacity-80">Missing</div>
+   291→</label>
+   292→<label class="flex-1 cursor-pointer">
+   293→<input checked="" class="sr-only status-radio" name="status-charlie" type="radio" value="late"/>
+   294→<div class="status-pill text-center py-1.5 rounded text-[11px] font-bold uppercase tracking-wider bg-tertiary-container text-on-tertiary-container border border-transparent opacity-40 hover:opacity-80">Late</div>
+   295→</label>
+   296→</div>
+   297→<textarea class="w-full text-sm p-2 bg-surface border border-outline-variant rounded focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none" placeholder="Remarks..." rows="1">Submitted 2 days late.</textarea>
+   298→</div>
+   299→</div>
+   300→</div>
+   301→</div>
+   302→</div>
+   303→<!-- Class Card: 2nd Grade -->
+   304→<div class="class-container">
+   305→<button class="bento-card w-full rounded-xl p-4 flex items-center justify-between shadow-sm active:bg-secondary-container group" onclick="toggleStudentList('class-2nd')">
+   306→<div class="flex items-center gap-4">
+   307→<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+   308→<span class="material-symbols-outlined">looks_two</span>
+   309→</div>
+   310→<div class="text-left">
+   311→<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">2nd Grade</h3>
+   312→<p class="font-label-md text-label-md text-on-surface-variant">22 Students • Science Project</p>
+   313→</div>
+   314→</div>
+   315→<span class="material-symbols-outlined text-outline transition-transform duration-300" id="chevron-class-2nd">expand_more</span>
+   316→</button>
+   317→<div class="hidden mt-stack-sm bg-surface-container-lowest rounded-xl border border-outline-variant p-4 text-center text-on-surface-variant font-body-md" id="class-2nd">
+   318→                    Student list loading...
+   319→                </div>
+   320→</div>
+   321→<!-- Additional Classes 3 to 12 (Simplified for brevity) -->
+   322→<div class="class-container">
+   323→<button class="bento-card w-full rounded-xl p-4 flex items-center justify-between shadow-sm active:bg-secondary-container group" onclick="toggleStudentList('class-3rd')">
+   324→<div class="flex items-center gap-4">
+   325→<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+   326→<span class="material-symbols-outlined">looks_3</span>
+   327→</div>
+   328→<div class="text-left">
+   329→<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">3rd Grade</h3>
+   330→<p class="font-label-md text-label-md text-on-surface-variant">25 Students</p>
+   331→</div>
+   332→</div>
+   333→<span class="material-symbols-outlined text-outline transition-transform duration-300" id="chevron-class-3rd">expand_more</span>
+   334→</button>
+   335→<div class="hidden mt-stack-sm bg-surface-container-lowest rounded-xl border border-outline-variant p-4 text-center text-on-surface-variant font-body-md" id="class-3rd">Student list loading...</div>
+   336→</div>
+   337→<div class="class-container">
+   338→<button class="bento-card w-full rounded-xl p-4 flex items-center justify-between shadow-sm active:bg-secondary-container group" onclick="toggleStudentList('class-4th')">
+   339→<div class="flex items-center gap-4">
+   340→<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+   341→<span class="material-symbols-outlined">looks_4</span>
+   342→</div>
+   343→<div class="text-left">
+   344→<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">4th Grade</h3>
+   345→<p class="font-label-md text-label-md text-on-surface-variant">20 Students</p>
+   346→</div>
+   347→</div>
+   348→<span class="material-symbols-outlined text-outline transition-transform duration-300" id="chevron-class-4th">expand_more</span>
+   349→</button>
+   350→<div class="hidden mt-stack-sm bg-surface-container-lowest rounded-xl border border-outline-variant p-4 text-center text-on-surface-variant font-body-md" id="class-4th">Student list loading...</div>
+   351→</div>
+   352→<div class="class-container">
+   353→<button class="bento-card w-full rounded-xl p-4 flex items-center justify-between shadow-sm active:bg-secondary-container group" onclick="toggleStudentList('class-5th')">
+   354→<div class="flex items-center gap-4">
+   355→<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+   356→<span class="material-symbols-outlined">looks_5</span>
+   357→</div>
+   358→<div class="text-left">
+   359→<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">5th Grade</h3>
+   360→<p class="font-label-md text-label-md text-on-surface-variant">28 Students</p>
+   361→</div>
+   362→</div>
+   363→<span class="material-symbols-outlined text-outline transition-transform duration-300" id="chevron-class-5th">expand_more</span>
+   364→</button>
+   365→<div class="hidden mt-stack-sm bg-surface-container-lowest rounded-xl border border-outline-variant p-4 text-center text-on-surface-variant font-body-md" id="class-5th">Student list loading...</div>
+   366→</div>
+   367→<div class="class-container">
+   368→<button class="bento-card w-full rounded-xl p-4 flex items-center justify-between shadow-sm active:bg-secondary-container group" onclick="toggleStudentList('class-6th')">
+   369→<div class="flex items-center gap-4">
+   370→<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+   371→<span class="material-symbols-outlined">looks_6</span>
+   372→</div>
+   373→<div class="text-left">
+   374→<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">6th Grade</h3>
+   375→<p class="font-label-md text-label-md text-on-surface-variant">30 Students</p>
+   376→</div>
+   377→</div>
+   378→<span class="material-symbols-outlined text-outline transition-transform duration-300" id="chevron-class-6th">expand_more</span>
+   379→</button>
+   380→<div class="hidden mt-stack-sm bg-surface-container-lowest rounded-xl border border-outline-variant p-4 text-center text-on-surface-variant font-body-md" id="class-6th">Student list loading...</div>
+   381→</div>
+   382→<div class="class-container">
+   383→<button class="bento-card w-full rounded-xl p-4 flex items-center justify-between shadow-sm active:bg-secondary-container group" onclick="toggleStudentList('class-7th')">
+   384→<div class="flex items-center gap-4">
+   385→<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+   386→<span class="material-symbols-outlined">school</span>
+   387→</div>
+   388→<div class="text-left">
+   389→<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">7th Grade</h3>
+   390→<p class="font-label-md text-label-md text-on-surface-variant">26 Students</p>
+   391→</div>
+   392→</div>
+   393→<span class="material-symbols-outlined text-outline transition-transform duration-300" id="chevron-class-7th">expand_more</span>
+   394→</button>
+   395→<div class="hidden mt-stack-sm bg-surface-container-lowest rounded-xl border border-outline-variant p-4 text-center text-on-surface-variant font-body-md" id="class-7th">Student list loading...</div>
+   396→</div>
+   397→<div class="class-container">
+   398→<button class="bento-card w-full rounded-xl p-4 flex items-center justify-between shadow-sm active:bg-secondary-container group" onclick="toggleStudentList('class-8th')">
+   399→<div class="flex items-center gap-4">
+   400→<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+   401→<span class="material-symbols-outlined">school</span>
+   402→</div>
+   403→<div class="text-left">
+   404→<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">8th Grade</h3>
+   405→<p class="font-label-md text-label-md text-on-surface-variant">24 Students</p>
+   406→</div>
+   407→</div>
+   408→<span class="material-symbols-outlined text-outline transition-transform duration-300" id="chevron-class-8th">expand_more</span>
+   409→</button>
+   410→<div class="hidden mt-stack-sm bg-surface-container-lowest rounded-xl border border-outline-variant p-4 text-center text-on-surface-variant font-body-md" id="class-8th">Student list loading...</div>
+   411→</div>
+   412→<div class="class-container">
+   413→<button class="bento-card w-full rounded-xl p-4 flex items-center justify-between shadow-sm active:bg-secondary-container group" onclick="toggleStudentList('class-9th')">
+   414→<div class="flex items-center gap-4">
+   415→<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+   416→<span class="material-symbols-outlined">school</span>
+   417→</div>
+   418→<div class="text-left">
+   419→<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">9th Grade</h3>
+   420→<p class="font-label-md text-label-md text-on-surface-variant">28 Students</p>
+   421→</div>
+   422→</div>
+   423→<span class="material-symbols-outlined text-outline transition-transform duration-300" id="chevron-class-9th">expand_more</span>
+   424→</button>
+   425→<div class="hidden mt-stack-sm bg-surface-container-lowest rounded-xl border border-outline-variant p-4 text-center text-on-surface-variant font-body-md" id="class-9th">Student list loading...</div>
+   426→</div>
+   427→<div class="class-container">
+   428→<button class="bento-card w-full rounded-xl p-4 flex items-center justify-between shadow-sm active:bg-secondary-container group" onclick="toggleStudentList('class-10th')">
+   429→<div class="flex items-center gap-4">
+   430→<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+   431→<span class="material-symbols-outlined">school</span>
+   432→</div>
+   433→<div class="text-left">
+   434→<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">10th Grade</h3>
+   435→<p class="font-label-md text-label-md text-on-surface-variant">32 Students</p>
+   436→</div>
+   437→</div>
+   438→<span class="material-symbols-outlined text-outline transition-transform duration-300" id="chevron-class-10th">expand_more</span>
+   439→</button>
+   440→<div class="hidden mt-stack-sm bg-surface-container-lowest rounded-xl border border-outline-variant p-4 text-center text-on-surface-variant font-body-md" id="class-10th">Student list loading...</div>
+   441→</div>
+   442→<div class="class-container">
+   443→<button class="bento-card w-full rounded-xl p-4 flex items-center justify-between shadow-sm active:bg-secondary-container group" onclick="toggleStudentList('class-11th')">
+   444→<div class="flex items-center gap-4">
+   445→<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+   446→<span class="material-symbols-outlined">school</span>
+   447→</div>
+   448→<div class="text-left">
+   449→<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">11th Grade</h3>
+   450→<p class="font-label-md text-label-md text-on-surface-variant">25 Students</p>
+   451→</div>
+   452→</div>
+   453→<span class="material-symbols-outlined text-outline transition-transform duration-300" id="chevron-class-11th">expand_more</span>
+   454→</button>
+   455→<div class="hidden mt-stack-sm bg-surface-container-lowest rounded-xl border border-outline-variant p-4 text-center text-on-surface-variant font-body-md" id="class-11th">Student list loading...</div>
+   456→</div>
+   457→<div class="class-container">
+   458→<button class="bento-card w-full rounded-xl p-4 flex items-center justify-between shadow-sm active:bg-secondary-container group" onclick="toggleStudentList('class-12th')">
+   459→<div class="flex items-center gap-4">
+   460→<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+   461→<span class="material-symbols-outlined">school</span>
+   462→</div>
+   463→<div class="text-left">
+   464→<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">12th Grade</h3>
+   465→<p class="font-label-md text-label-md text-on-surface-variant">22 Students</p>
+   466→</div>
+   467→</div>
+   468→<span class="material-symbols-outlined text-outline transition-transform duration-300" id="chevron-class-12th">expand_more</span>
+   469→</button>
+   470→<div class="hidden mt-stack-sm bg-surface-container-lowest rounded-xl border border-outline-variant p-4 text-center text-on-surface-variant font-body-md" id="class-12th">Student list loading...</div>
+   471→</div>
+   472→</section>
+   473→<!-- Aesthetic Divider / Decor -->
+   474→<div class="mt-stack-lg py-8 opacity-20">
+   475→</div>
+   476→</main>
+   477→<!-- Bottom Navigation Bar -->
+   478→<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 bg-surface shadow-lg rounded-t-xl">
+   479→<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-1" href="#">
+   480→<span class="material-symbols-outlined">dashboard</span>
+   481→<span class="font-label-md text-label-md">Dashboard</span>
+   482→</a>
+   483→<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 transition-all" href="#">
+   484→<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">school</span>
+   485→<span class="font-label-md text-label-md">Classes</span>
+   486→</a>
+   487→<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-1" href="#">
+   488→<span class="material-symbols-outlined">group</span>
+   489→<span class="font-label-md text-label-md">Students</span>
+   490→</a>
+   491→<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-1" href="#">
+   492→<span class="material-symbols-outlined">calendar_today</span>
+   493→<span class="font-label-md text-label-md">Schedule</span>
+   494→</a>
+   495→</nav>
+   496→<!-- Floating Action Button -->
+   497→<button class="fixed right-6 bottom-20 w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center active:scale-90 transition-transform duration-150 z-40">
+   498→<span class="material-symbols-outlined">add_task</span>
+   499→</button>
+   500→<script>
+   501→        function toggleStudentList(id) {
+   502→            const list = document.getElementById(id);
+   503→            const chevron = document.getElementById('chevron-' + id);
+   504→            
+   505→            // Toggle Visibility
+   506→            if (list.classList.contains('hidden')) {
+   507→                list.classList.remove('hidden');
+   508→                // Small delay to allow transition if height was fixed, but here we just toggle display
+   509→                chevron.style.transform = 'rotate(180deg)';
+   510→                
+   511→                // Close others (accordion style)
+   512→                const allLists = document.querySelectorAll('[id]:not(#'+id+'):not([id^="chevron"])');
+   513→                allLists.forEach(l => {
+   514→                    if (l.id !== 'class-search' && l.id !== 'classes' && !l.classList.contains('hidden') && l.id.startsWith('class-')) {
+   515→                        l.classList.add('hidden');
+   516→                        const otherChevron = document.getElementById('chevron-' + l.id);
+   517→                        if(otherChevron) otherChevron.style.transform = 'rotate(0deg)';
+   518→                    }
+   519→                });
+   520→            } else {
+   521→                list.classList.add('hidden');
+   522→                chevron.style.transform = 'rotate(0deg)';
+   523→            }
+   524→        }
+   525→
+   526→        // Micro-interaction for textareas
+   527→        document.querySelectorAll('textarea').forEach(tx => {
+   528→            tx.addEventListener('input', function() {
+   529→                this.style.height = 'auto';
+   530→                this.style.height = (this.scrollHeight) + 'px';
+   531→            });
+   532→        });
+   533→    </script>
+   534→</body></html>

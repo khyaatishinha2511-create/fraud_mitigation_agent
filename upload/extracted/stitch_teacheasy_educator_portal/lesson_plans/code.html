@@ -1,0 +1,299 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>TeachEasy - Lesson Plans</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "primary-container": "#006d5b",
+                    "surface-container-low": "#eef4ff",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#a6f2cf",
+                    "inverse-on-surface": "#eaf1ff",
+                    "secondary-fixed-dim": "#8bd6b4",
+                    "surface-bright": "#f8f9ff",
+                    "secondary-fixed": "#a6f2cf",
+                    "on-tertiary-fixed-variant": "#3d4947",
+                    "background": "#f8f9ff",
+                    "on-secondary-container": "#247155",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#00201a",
+                    "on-surface": "#121c28",
+                    "on-error-container": "#93000a",
+                    "primary-fixed-dim": "#81d6c0",
+                    "surface-container-high": "#dfe9fa",
+                    "primary-fixed": "#9df3dc",
+                    "surface-container": "#e5eeff",
+                    "tertiary-fixed-dim": "#bcc9c7",
+                    "primary": "#005344",
+                    "secondary": "#1b6b4f",
+                    "on-tertiary-container": "#d1dfdc",
+                    "on-tertiary-fixed": "#121e1c",
+                    "on-primary-fixed-variant": "#005143",
+                    "on-surface-variant": "#3e4945",
+                    "tertiary-container": "#566361",
+                    "on-secondary-fixed": "#002115",
+                    "surface-tint": "#006b59",
+                    "on-background": "#121c28",
+                    "inverse-primary": "#81d6c0",
+                    "surface-container-highest": "#d9e3f4",
+                    "tertiary-fixed": "#d7e5e2",
+                    "surface": "#f8f9ff",
+                    "tertiary": "#3e4b49",
+                    "on-secondary-fixed-variant": "#00513a",
+                    "surface-dim": "#d1dbec",
+                    "on-primary": "#ffffff",
+                    "outline": "#6e7975",
+                    "inverse-surface": "#27313e",
+                    "surface-variant": "#d9e3f4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "1.5rem",
+                    "stack-sm": "0.5rem",
+                    "margin-page": "1.25rem",
+                    "stack-md": "1rem",
+                    "gutter-grid": "1rem"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "pin-key": ["Manrope"],
+                    "body-md": ["Work Sans"],
+                    "body-lg": ["Work Sans"],
+                    "headline-sm": ["Manrope"],
+                    "label-md": ["Work Sans"]
+            },
+            "fontSize": {
+                    "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "pin-key": ["24px", {"lineHeight": "32px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f8f9ff;
+            color: #121c28;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .paper-texture {
+            background-image: url("https://www.transparenttextures.com/patterns/notebook.png");
+            background-color: #fef9c3; /* Soft yellow for sticky notes */
+        }
+
+        .mint-paper {
+            background-image: url("https://www.transparenttextures.com/patterns/notebook.png");
+            background-color: #d1fae5; /* Soft mint for sticky notes */
+        }
+
+        .class-card-enter {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .class-card-active .class-card-enter {
+            max-height: 500px;
+            opacity: 1;
+            margin-top: 1rem;
+        }
+
+        .rotate-chevron {
+            transition: transform 0.3s ease;
+        }
+
+        .class-card-active .rotate-chevron {
+            transform: rotate(180deg);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #006b59;
+            border-radius: 10px;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full bg-surface dark:bg-surface-container flex justify-between items-center px-margin-page h-16 z-50 border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-3">
+<button class="material-symbols-outlined text-primary dark:text-primary-fixed active:scale-95 duration-150">arrow_back</button>
+<h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed">TeachEasy</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant hover:bg-secondary-container transition-colors p-2 rounded-full cursor-pointer">search</span>
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed active:scale-95 duration-150">account_circle</span>
+</div>
+</header>
+<main class="mt-20 px-margin-page">
+<!-- Search & Filter Bar -->
+<section class="mb-stack-lg">
+<div class="relative flex items-center bg-surface-container-lowest rounded-lg border border-outline-variant px-4 h-12 shadow-sm focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+<span class="material-symbols-outlined text-outline mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full font-body-md text-body-md text-on-surface" placeholder="Search your classes..." type="text">
+<button class="material-symbols-outlined text-primary ml-2 hover:bg-secondary-container p-1 rounded-full transition-colors">tune</button>
+</div>
+</section>
+<!-- Classes List Header -->
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Lesson Plans</h2>
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">Junior to Senior</span>
+</div>
+<!-- Class List Items -->
+<div class="flex flex-col gap-4" id="class-list"><!-- LKG -->
+<div class="class-container bg-surface-container-lowest rounded-xl border border-secondary-container p-4 transition-all hover:shadow-md cursor-pointer" onclick="toggleDetails(this)">
+  <div class="flex items-center justify-between"><button class="material-symbols-outlined text-error hover:bg-error-container/20 p-2 rounded-full transition-colors active:scale-90" onclick="event.stopPropagation(); this.closest('.class-container').remove();">delete</button>
+    <div class="flex items-center gap-4">
+      <div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+        <span class="material-symbols-outlined">child_care</span>
+      </div>
+      <div>
+        <h3 class="font-headline-sm text-headline-sm text-on-surface">LKG</h3>
+        <p class="font-label-md text-label-md text-outline">20 Students • Room 101</p>
+      </div>
+    </div>
+    <span class="material-symbols-outlined rotate-chevron text-primary">expand_more</span>
+  </div>
+  <div class="class-card-enter">
+    <div class="flex overflow-x-auto gap-4 pb-4 custom-scrollbar">
+      <div class="min-w-[180px] h-[180px] paper-texture shadow-lg p-4 rotate-[-1deg] border border-black/5 flex flex-col">
+        <div class="flex justify-between items-start mb-2 border-b border-black/10 pb-1"><span class="text-[10px] uppercase font-bold text-black/50">Objectives</span></div>
+        <textarea class="bg-transparent border-none focus:ring-0 p-0 text-sm italic text-neutral-800 w-full h-full resize-none" placeholder="Write learning outcomes..."></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- UKG -->
+<div class="class-container bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-4 transition-all hover:shadow-md cursor-pointer" onclick="toggleDetails(this)">
+  <div class="flex items-center justify-between"><button class="material-symbols-outlined text-error hover:bg-error-container/20 p-2 rounded-full transition-colors active:scale-90" onclick="event.stopPropagation(); this.closest('.class-container').remove();">delete</button>
+    <div class="flex items-center gap-4">
+      <div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-secondary">
+        <span class="material-symbols-outlined">face</span>
+      </div>
+      <div>
+        <h3 class="font-headline-sm text-headline-sm text-on-surface">UKG</h3>
+        <p class="font-label-md text-label-md text-outline">22 Students • Room 102</p>
+      </div>
+    </div>
+    <span class="material-symbols-outlined rotate-chevron text-primary">expand_more</span>
+  </div>
+  <div class="class-card-enter"></div>
+</div>
+<!-- 1st Grade to 12th Grade -->
+<div class="class-container bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-4 transition-all hover:shadow-md cursor-pointer" onclick="toggleDetails(this)">
+  <div class="flex items-center justify-between"><button class="material-symbols-outlined text-error hover:bg-error-container/20 p-2 rounded-full transition-colors active:scale-90" onclick="event.stopPropagation(); this.closest('.class-container').remove();">delete</button>
+    <div class="flex items-center gap-4">
+      <div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-secondary">
+        <span class="material-symbols-outlined">menu_book</span>
+      </div>
+      <div>
+        <h3 class="font-headline-sm text-headline-sm text-on-surface">1st Grade</h3>
+        <p class="font-label-md text-label-md text-outline">25 Students • Room 201</p>
+      </div>
+    </div>
+    <span class="material-symbols-outlined rotate-chevron text-primary">expand_more</span>
+  </div>
+  <div class="class-card-enter"></div>
+</div>
+<!-- ... Repeat for 2nd through 12th ... -->
+<div class="class-container bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-4 transition-all hover:shadow-md cursor-pointer" onclick="toggleDetails(this)">
+  <div class="flex items-center justify-between"><button class="material-symbols-outlined text-error hover:bg-error-container/20 p-2 rounded-full transition-colors active:scale-90" onclick="event.stopPropagation(); this.closest('.class-container').remove();">delete</button>
+    <div class="flex items-center gap-4">
+      <div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-secondary">
+        <span class="material-symbols-outlined">school</span>
+      </div>
+      <div>
+        <h3 class="font-headline-sm text-headline-sm text-on-surface">12th Grade</h3>
+        <p class="font-label-md text-label-md text-outline">30 Students • Room 505</p>
+      </div>
+    </div>
+    <span class="material-symbols-outlined rotate-chevron text-primary">expand_more</span>
+  </div>
+  <div class="class-card-enter"></div>
+</div><button class="mt-4 w-full py-3 bg-primary text-on-primary rounded-xl font-headline-sm flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-transform"><span class="material-symbols-outlined">add_circle</span>Add New Class</button></div>
+<!-- Empty State Visual -->
+
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 bg-surface dark:bg-surface-container-lowest shadow-[0_-2px_10px_rgba(0,0,0,0.05)] rounded-t-xl">
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-high transition-all active:opacity-80 p-2 rounded-lg cursor-pointer">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-secondary-container dark:bg-on-secondary-container text-on-secondary-container dark:text-secondary-container rounded-full px-4 py-1 active:opacity-80 transition-all cursor-pointer">
+<span class="material-symbols-outlined">school</span>
+<span class="font-label-md text-label-md">Classes</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-high transition-all active:opacity-80 p-2 rounded-lg cursor-pointer">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Students</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-high transition-all active:opacity-80 p-2 rounded-lg cursor-pointer">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-md text-label-md">Schedule</span>
+</div>
+</nav>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary text-on-primary rounded-2xl shadow-xl flex items-center justify-center active:scale-90 transition-transform z-40">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+<script>
+        function toggleDetails(element) {
+            // Toggle active class on the clicked container
+            element.classList.toggle('class-card-active');
+            
+            // Optionally, close others (Accordion style)
+            /*
+            const containers = document.querySelectorAll('.class-container');
+            containers.forEach(container => {
+                if (container !== element) {
+                    container.classList.remove('class-card-active');
+                }
+            });
+            */
+        }
+
+        // Prevent textarea click from closing the parent card
+        document.querySelectorAll('textarea').forEach(area => {
+            area.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+        });
+    </script>
+
+
+</body></html>

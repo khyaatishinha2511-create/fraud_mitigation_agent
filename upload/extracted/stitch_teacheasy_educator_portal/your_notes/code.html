@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Your Notes - TeachEasy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;family=Work+Sans:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#eef4ff",
+                        "primary-container": "#006d5b",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "secondary-container": "#a6f2cf",
+                        "secondary-fixed-dim": "#8bd6b4",
+                        "surface-bright": "#f8f9ff",
+                        "secondary-fixed": "#a6f2cf",
+                        "on-tertiary-fixed-variant": "#3d4947",
+                        "background": "#f8f9ff",
+                        "on-secondary-container": "#247155",
+                        "on-surface": "#121c28",
+                        "on-primary-fixed": "#00201a",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#dfe9fa",
+                        "primary-fixed-dim": "#81d6c0",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#e5eeff",
+                        "primary-fixed": "#9df3dc",
+                        "tertiary-fixed-dim": "#bcc9c7",
+                        "primary": "#005344",
+                        "secondary": "#1b6b4f",
+                        "on-tertiary-container": "#d1dfdc",
+                        "on-primary-fixed-variant": "#005143",
+                        "on-tertiary-fixed": "#121e1c",
+                        "tertiary-container": "#566361",
+                        "on-secondary-fixed": "#002115",
+                        "on-surface-variant": "#3e4945",
+                        "surface-tint": "#006b59",
+                        "on-background": "#121c28",
+                        "surface-container-highest": "#d9e3f4",
+                        "inverse-primary": "#81d6c0",
+                        "surface": "#f8f9ff",
+                        "tertiary-fixed": "#d7e5e2",
+                        "tertiary": "#3e4b49",
+                        "on-secondary-fixed-variant": "#00513a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#96ebd5",
+                        "outline-variant": "#bec9c4",
+                        "surface-dim": "#d1dbec",
+                        "outline": "#6e7975",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#27313e",
+                        "surface-variant": "#d9e3f4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "1rem",
+                        "gutter-grid": "1rem",
+                        "margin-page": "1.25rem",
+                        "stack-sm": "0.5rem",
+                        "stack-lg": "1.5rem"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Manrope"],
+                        "headline-lg": ["Manrope"],
+                        "pin-key": ["Manrope"],
+                        "body-md": ["Work Sans"],
+                        "body-lg": ["Work Sans"],
+                        "label-md": ["Work Sans"],
+                        "headline-sm": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "pin-key": ["24px", {"lineHeight": "32px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .ruled-paper {
+            background-image: repeating-linear-gradient(transparent, transparent 31px, #d1dbec 31px, #d1dbec 32px);
+            background-attachment: local;
+            background-position: 0 1.5rem;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#f8f9ff] text-[#121c28] font-body-lg min-h-screen flex flex-col pt-16 pb-20">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full bg-[#f8f9ff] border-b border-[#bec9c4] flex justify-between items-center px-margin-page h-16 w-full z-50">
+<button class="text-[#005344] hover:bg-[#a6f2cf] active:scale-95 duration-150 transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm text-[#005344]">TeachEasy</h1>
+<button class="text-[#005344] hover:bg-[#a6f2cf] active:scale-95 duration-150 transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow px-margin-page py-stack-md flex flex-col h-[calc(100vh-8rem)]">
+<!-- Notes Header & Title -->
+<div class="mb-stack-md flex-shrink-0">
+<input class="w-full bg-transparent border-none text-[#121c28] font-headline-md text-headline-md placeholder-[#6e7975] focus:ring-0 p-0 mb-2" placeholder="Note Title" type="text"/>
+<div class="flex items-center text-[#6e7975] font-body-md text-body-md">
+<span class="material-symbols-outlined text-[16px] mr-1">folder</span>
+<span>General Notes</span>
+<span class="mx-2">•</span>
+<span>Today, 10:30 AM</span>
+</div>
+</div>
+<!-- Formatting Toolbar -->
+<div class="bg-[#ffffff] border border-[#bec9c4] rounded-t-xl p-2 flex items-center space-x-1 overflow-x-auto flex-shrink-0 shadow-sm">
+<button class="p-2 rounded hover:bg-[#e5eeff] text-[#3e4945] transition-colors"><span class="material-symbols-outlined">format_bold</span></button>
+<button class="p-2 rounded hover:bg-[#e5eeff] text-[#3e4945] transition-colors"><span class="material-symbols-outlined">format_italic</span></button>
+<button class="p-2 rounded hover:bg-[#e5eeff] text-[#3e4945] transition-colors"><span class="material-symbols-outlined">format_underlined</span></button>
+<div class="w-px h-6 bg-[#bec9c4] mx-2"></div>
+<button class="p-2 rounded hover:bg-[#e5eeff] text-[#3e4945] transition-colors"><span class="material-symbols-outlined">format_list_bulleted</span></button>
+<button class="p-2 rounded hover:bg-[#e5eeff] text-[#3e4945] transition-colors"><span class="material-symbols-outlined">format_list_numbered</span></button>
+<button class="p-2 rounded hover:bg-[#e5eeff] text-[#3e4945] transition-colors"><span class="material-symbols-outlined">checklist</span></button>
+<div class="w-px h-6 bg-[#bec9c4] mx-2"></div>
+<button class="p-2 rounded hover:bg-[#e5eeff] text-[#3e4945] transition-colors"><span class="material-symbols-outlined">add_photo_alternate</span></button>
+<button class="p-2 rounded hover:bg-[#e5eeff] text-[#3e4945] transition-colors"><span class="material-symbols-outlined">mic</span></button>
+</div>
+<!-- Ruled Editing Area -->
+<div class="bg-[#ffffff] border-x border-b border-[#bec9c4] rounded-b-xl flex-grow overflow-hidden relative shadow-sm">
+<textarea class="w-full h-full resize-none bg-transparent border-none focus:ring-0 p-4 font-body-lg text-body-lg text-[#121c28] leading-[32px] ruled-paper absolute inset-0 z-10" placeholder="Start typing your notes here..."></textarea>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 bg-[#ffffff] shadow-[0_-2px_10px_rgba(0,0,0,0.05)] rounded-t-xl md:hidden">
+<button class="flex flex-col items-center justify-center text-[#3e4945] hover:bg-[#dfe9fa] active:opacity-80 transition-all p-2 rounded-lg">
+<span class="material-symbols-outlined mb-1">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#3e4945] hover:bg-[#dfe9fa] active:opacity-80 transition-all p-2 rounded-lg">
+<span class="material-symbols-outlined mb-1">school</span>
+<span class="font-label-md text-label-md">Classes</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#3e4945] hover:bg-[#dfe9fa] active:opacity-80 transition-all p-2 rounded-lg">
+<span class="material-symbols-outlined mb-1">group</span>
+<span class="font-label-md text-label-md">Students</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#3e4945] hover:bg-[#dfe9fa] active:opacity-80 transition-all p-2 rounded-lg">
+<span class="material-symbols-outlined mb-1">calendar_today</span>
+<span class="font-label-md text-label-md">Schedule</span>
+</button>
+</nav>
+</body></html>

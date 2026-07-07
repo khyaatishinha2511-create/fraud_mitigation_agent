@@ -1,0 +1,243 @@
+<!DOCTYPE html><html lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>1st Grade Homework Status</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f8f9ff",
+                        "primary-container": "#006d5b",
+                        "secondary-fixed": "#a6f2cf",
+                        "secondary-container": "#a6f2cf",
+                        "on-background": "#121c28",
+                        "background": "#f8f9ff",
+                        "tertiary-fixed": "#d7e5e2",
+                        "primary-fixed": "#9df3dc",
+                        "surface-container-high": "#dfe9fa",
+                        "on-primary-fixed-variant": "#005143",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#1b6b4f",
+                        "on-tertiary-container": "#d1dfdc",
+                        "outline": "#6e7975",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#81d6c0",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#3e4b49",
+                        "on-surface": "#121c28",
+                        "tertiary-fixed-dim": "#bcc9c7",
+                        "surface-container-low": "#eef4ff",
+                        "secondary-fixed-dim": "#8bd6b4",
+                        "on-primary-fixed": "#00201a",
+                        "outline-variant": "#bec9c4",
+                        "on-secondary-fixed-variant": "#00513a",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#d1dbec",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#81d6c0",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#002115",
+                        "surface-tint": "#006b59",
+                        "on-secondary-container": "#247155",
+                        "on-tertiary-fixed": "#121e1c",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary-container": "#566361",
+                        "surface-container-highest": "#d9e3f4",
+                        "on-surface-variant": "#3e4945",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary-container": "#96ebd5",
+                        "surface-variant": "#d9e3f4",
+                        "primary": "#005344",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#27313e",
+                        "surface-container": "#e5eeff",
+                        "on-tertiary-fixed-variant": "#3d4947"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "0.5rem",
+                        "margin-page": "1.25rem",
+                        "gutter-grid": "1rem",
+                        "stack-lg": "1.5rem",
+                        "stack-md": "1rem"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Work Sans"],
+                        "label-md": ["Work Sans"],
+                        "headline-md": ["Manrope"],
+                        "headline-sm": ["Manrope"],
+                        "headline-lg": ["Manrope"],
+                        "body-lg": ["Work Sans"],
+                        "pin-key": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-lg": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "pin-key": ["24px", { "lineHeight": "32px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col pb-24 font-body-md pt-16">
+<!-- TopAppBar (From JSON) -->
+<header class="bg-surface dark:bg-surface-container fixed top-0 w-full border-b border-outline-variant dark:border-outline flex justify-between items-center px-margin-page h-16 z-50">
+<button class="text-primary dark:text-primary-fixed hover:bg-secondary-container dark:hover:bg-secondary-fixed-dim transition-colors active:scale-95 duration-150 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm-mobile text-primary dark:text-primary-fixed font-bold tracking-tight">TeachEasy</h1>
+<button class="text-primary dark:text-primary-fixed hover:bg-secondary-container dark:hover:bg-secondary-fixed-dim transition-colors active:scale-95 duration-150 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_circle</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow px-margin-page py-stack-md flex flex-col gap-stack-lg max-w-lg mx-auto w-full">
+<!-- Header Area -->
+<section class="flex flex-col gap-stack-sm pt-4">
+<h2 class="font-headline-md text-headline-md text-primary">1st Grade Homework</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Update status and add remarks for today's assignments.</p>
+</section>
+<!-- Student List Container -->
+<div class="relative w-full mb-stack-md">
+    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none" style="font-variation-settings: 'FILL' 0;">search</span>
+    <input type="text" placeholder="Search by name or roll number..." class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl py-3 pl-10 pr-4 font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all shadow-sm">
+</div><section class="flex flex-col gap-stack-md">
+<!-- Student Row 1 -->
+<div class="bg-surface-container-lowest border border-tertiary-fixed rounded-xl p-4 shadow-sm flex flex-col gap-stack-md">
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full object-cover border border-outline-variant" data-alt="A small circular avatar placeholder image for a 1st-grade student, simple and clean, adhering to the serene pedagogy theme with soft lighting and neutral colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqtShGSutQdPFf_hVfzDIA_5_zC4jVeSl5Fea1uz2Kr-vZt0cE722RGr3qDEqDpbpqRRPw3WfOO8-T2zALWzZJ7u8D4GpNWkAzPbpyhbqgcIHQNZn32jr6hsPSkQh2n4dBybEG22T648MZwik9buNgwFY4p5qpVJ330A0AHGky0AhxdbSEA5ADyw1o5XZzDER8TR7uQA461txKmqhJbMspu_HQlxL7zg5GOcBqUK9gM-zP6Y2siQnk">
+<div class="flex-grow">
+<h3 class="font-body-lg text-body-lg text-on-surface font-medium">Arjun Sharma</h3>
+<span class="font-label-md text-label-md text-on-surface-variant">Roll No. 12</span>
+</div>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<!-- Segmented Control for Status -->
+<div class="flex bg-surface-container-low rounded-lg p-1 w-full border border-outline-variant">
+<button class="flex-1 py-1 px-2 rounded-md font-label-md text-label-md bg-secondary-container text-on-secondary-container shadow-sm transition-colors text-center font-semibold">
+                            Submitted
+                        </button>
+<button class="flex-1 py-1 px-2 rounded-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-highest transition-colors text-center">
+                            Missing
+                        </button>
+<button class="flex-1 py-1 px-2 rounded-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-highest transition-colors text-center">
+                            Late
+                        </button>
+</div>
+<!-- Remarks Input -->
+<div class="relative">
+<input class="w-full bg-transparent border-b border-outline-variant focus:border-primary focus:ring-0 py-2 font-body-md text-body-md text-on-surface placeholder:text-outline transition-colors outline-none" id="remarks-1" placeholder="Add remarks..." type="text"><div class="flex justify-end gap-2 mt-2"><button class="flex items-center gap-1 px-3 py-1 rounded-md bg-primary text-on-primary font-label-md text-label-md hover:bg-surface-tint transition-colors active:scale-95"><span class="material-symbols-outlined text-[18px]">save</span>Save</button><button class="flex items-center gap-1 px-3 py-1 rounded-md text-error font-label-md text-label-md hover:bg-error-container transition-colors active:scale-95"><span class="material-symbols-outlined text-[18px]">delete</span>Delete</button></div>
+</div>
+</div>
+</div>
+<!-- Student Row 2 -->
+<div class="bg-surface-container-lowest border border-tertiary-fixed rounded-xl p-4 shadow-sm flex flex-col gap-stack-md">
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full object-cover border border-outline-variant" data-alt="Another small circular avatar placeholder image for a young student, simple and clean, adhering to the serene pedagogy theme with soft lighting and neutral colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCedbngqJF2OKqtlsLZokQbzTFsorJPf-leXe-skckN3nam_IV5xi_ZJaNEjghzFSu_OeINCCOK-IbpZB-Y6AMKwqa4RPFjGuACmJllXUkF7F8PKS6QxcsmeFxDYJjlqzo9y07LhfEefVI9inq4UCfjRnUaar34gMIFvFgmI-9VLKKL6GhxnvVj7LCHR67g1Gzg5PJOupusNNCFh_0FkcWUE6Q5DfT39jSGGDty5Rlie4ME2SQ0iWgD">
+<div class="flex-grow">
+<h3 class="font-body-lg text-body-lg text-on-surface font-medium">Maya Patel</h3>
+<span class="font-label-md text-label-md text-on-surface-variant">Roll No. 15</span>
+</div>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<!-- Segmented Control for Status -->
+<div class="flex bg-surface-container-low rounded-lg p-1 w-full border border-outline-variant">
+<button class="flex-1 py-1 px-2 rounded-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-highest transition-colors text-center">
+                            Submitted
+                        </button>
+<button class="flex-1 py-1 px-2 rounded-md font-label-md text-label-md bg-error-container text-on-error-container shadow-sm transition-colors text-center font-semibold">
+                            Missing
+                        </button>
+<button class="flex-1 py-1 px-2 rounded-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-highest transition-colors text-center">
+                            Late
+                        </button>
+</div>
+<!-- Remarks Input -->
+<div class="relative">
+<input class="w-full bg-transparent border-b border-outline-variant focus:border-primary focus:ring-0 py-2 font-body-md text-body-md text-on-surface placeholder:text-outline transition-colors outline-none" id="remarks-2" placeholder="Add remarks..." type="text" value="Absent today."><div class="flex justify-end gap-2 mt-2"><button class="flex items-center gap-1 px-3 py-1 rounded-md bg-primary text-on-primary font-label-md text-label-md hover:bg-surface-tint transition-colors active:scale-95"><span class="material-symbols-outlined text-[18px]">save</span>Save</button><button class="flex items-center gap-1 px-3 py-1 rounded-md text-error font-label-md text-label-md hover:bg-error-container transition-colors active:scale-95"><span class="material-symbols-outlined text-[18px]">delete</span>Delete</button></div>
+</div>
+</div>
+</div>
+<!-- Student Row 3 -->
+<div class="bg-surface-container-lowest border border-tertiary-fixed rounded-xl p-4 shadow-sm flex flex-col gap-stack-md">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-primary border border-outline-variant">
+<span class="font-headline-md text-headline-md">S</span>
+</div>
+<div class="flex-grow">
+<h3 class="font-body-lg text-body-lg text-on-surface font-medium">Samir Gupta</h3>
+<span class="font-label-md text-label-md text-on-surface-variant">Roll No. 22</span>
+</div>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<!-- Segmented Control for Status -->
+<div class="flex bg-surface-container-low rounded-lg p-1 w-full border border-outline-variant">
+<button class="flex-1 py-1 px-2 rounded-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-highest transition-colors text-center">
+                            Submitted
+                        </button>
+<button class="flex-1 py-1 px-2 rounded-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-highest transition-colors text-center">
+                            Missing
+                        </button>
+<button class="flex-1 py-1 px-2 rounded-md font-label-md text-label-md bg-[#ffe082] text-[#5d4037] shadow-sm transition-colors text-center font-semibold">
+                            Late
+                        </button>
+</div>
+<!-- Remarks Input -->
+<div class="relative">
+<input class="w-full bg-transparent border-b border-outline-variant focus:border-primary focus:ring-0 py-2 font-body-md text-body-md text-on-surface placeholder:text-outline transition-colors outline-none" id="remarks-3" placeholder="Add remarks..." type="text"><div class="flex justify-end gap-2 mt-2"><button class="flex items-center gap-1 px-3 py-1 rounded-md bg-primary text-on-primary font-label-md text-label-md hover:bg-surface-tint transition-colors active:scale-95"><span class="material-symbols-outlined text-[18px]">save</span>Save</button><button class="flex items-center gap-1 px-3 py-1 rounded-md text-error font-label-md text-label-md hover:bg-error-container transition-colors active:scale-95"><span class="material-symbols-outlined text-[18px]">delete</span>Delete</button></div>
+</div>
+</div>
+</div>
+<!-- Global Action -->
+<div class="pt-4 flex justify-end">
+<button class="bg-primary text-on-primary font-label-md text-label-md py-3 px-6 rounded-lg shadow-sm hover:bg-surface-tint active:scale-95 transition-all w-full md:w-auto">
+                    Save Changes
+                </button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (From JSON) -->
+<nav class="bg-surface dark:bg-surface-container-lowest shadow-[0_-2px_10px_rgba(0,0,0,0.05)] shadow-lg fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 rounded-t-xl">
+<!-- Dashboard -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-high dark:hover:bg-surface-container-highest active:opacity-80 transition-all rounded-lg p-2" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+<span class="font-label-md text-label-md mt-1">Dashboard</span>
+</a>
+<!-- Classes (Active) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-on-secondary-container text-on-secondary-container dark:text-secondary-container rounded-full px-4 py-1 hover:bg-surface-container-high dark:hover:bg-surface-container-highest active:opacity-80 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">school</span>
+<span class="font-label-md text-label-md mt-1">Classes</span>
+</a>
+<!-- Students -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-high dark:hover:bg-surface-container-highest active:opacity-80 transition-all rounded-lg p-2" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">group</span>
+<span class="font-label-md text-label-md mt-1">Students</span>
+</a>
+<!-- Schedule -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-high dark:hover:bg-surface-container-highest active:opacity-80 transition-all rounded-lg p-2" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">calendar_today</span>
+<span class="font-label-md text-label-md mt-1">Schedule</span>
+</a>
+</nav>
+
+
+</body></html>

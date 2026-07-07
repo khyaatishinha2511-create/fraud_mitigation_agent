@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TeachEasy - PIN Security</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Work+Sans:wght@400;500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@100..900&family=Work+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "primary-container": "#006d5b",
+                    "surface-container-low": "#eef4ff",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#a6f2cf",
+                    "inverse-on-surface": "#eaf1ff",
+                    "secondary-fixed-dim": "#8bd6b4",
+                    "surface-bright": "#f8f9ff",
+                    "secondary-fixed": "#a6f2cf",
+                    "on-tertiary-fixed-variant": "#3d4947",
+                    "background": "#f8f9ff",
+                    "on-secondary-container": "#247155",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#00201a",
+                    "on-surface": "#121c28",
+                    "on-error-container": "#93000a",
+                    "primary-fixed-dim": "#81d6c0",
+                    "surface-container-high": "#dfe9fa",
+                    "primary-fixed": "#9df3dc",
+                    "surface-container": "#e5eeff",
+                    "tertiary-fixed-dim": "#bcc9c7",
+                    "primary": "#005344",
+                    "secondary": "#1b6b4f",
+                    "on-tertiary-container": "#d1dfdc",
+                    "on-tertiary-fixed": "#121e1c",
+                    "on-primary-fixed-variant": "#005143",
+                    "on-surface-variant": "#3e4945",
+                    "tertiary-container": "#566361",
+                    "on-secondary-fixed": "#002115",
+                    "surface-tint": "#006b59",
+                    "on-background": "#121c28",
+                    "inverse-primary": "#81d6c0",
+                    "surface-container-highest": "#d9e3f4",
+                    "tertiary-fixed": "#d7e5e2",
+                    "surface": "#f8f9ff",
+                    "tertiary": "#3e4b49",
+                    "on-secondary-fixed-variant": "#00513a",
+                    "surface-dim": "#d1dbec",
+                    "on-primary": "#ffffff",
+                    "outline": "#6e7975",
+                    "inverse-surface": "#27313e",
+                    "surface-variant": "#d9e3f4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "1.5rem",
+                    "stack-sm": "0.5rem",
+                    "margin-page": "1.25rem",
+                    "stack-md": "1rem",
+                    "gutter-grid": "1rem"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "pin-key": ["Manrope"],
+                    "body-md": ["Work Sans"],
+                    "body-lg": ["Work Sans"],
+                    "headline-sm": ["Manrope"],
+                    "label-md": ["Work Sans"]
+            },
+            "fontSize": {
+                    "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "pin-key": ["24px", {"lineHeight": "32px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-md-mobile": ["20px", {"lineHeight": "26px", "fontWeight": "600"}],
+                    "headline-sm-mobile": ["16px", {"lineHeight": "22px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pin-indicator.active {
+            @apply bg-primary scale-110;
+        }
+        .pin-indicator {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .keypad-btn {
+            @apply flex items-center justify-center aspect-square rounded-xl border border-secondary-container bg-surface-container-lowest text-primary font-pin-key text-pin-key hover:bg-secondary-container active:scale-95 transition-all duration-150;
+        }
+        .keypad-btn-special {
+            @apply flex items-center justify-center aspect-square rounded-xl text-primary hover:bg-secondary-container active:scale-95 transition-all duration-150;
+        }
+        body {
+            background-color: #E6F4F1; /* Tertiary Light Mint from Guidance */
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-body-md text-on-surface selection:bg-secondary-container">
+<!-- Header / Branding Area -->
+<header class="pt-12 pb-8 px-margin-page text-center">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight">teacherOS</h1>
+<p class="mt-stack-sm font-body-md text-on-surface-variant">Create your 4-digit security PIN</p>
+</header>
+<!-- Main Security Canvas -->
+<main class="flex-grow flex flex-col items-center px-margin-page max-w-md mx-auto w-full">
+<!-- Reference Image Container (Hidden or subtly integrated as per instructions) -->
+<div class="hidden">
+<img alt="Reference for UI layout" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKKH5mjvL5QFNOqQlQsA6hi4FHVm7Q1cKeRNcoN0zZYMx-mib0aAEPyeroiIKsfNm1aE79W4-zpEDTaKkR0DhljCr08yktbLEvwlnlHXAOjGaVTUiJwT25BpCgDR23kaVbae9o_jLseMaUEGiZ924psy4jkzW0Gery4DOckF-_xhErnnyTrQfk4p1pR4SPVZ3BoOU29Qkx2nJZ9EJ4reKvJoBlXQ6uDVQC9_wNTnQ6XuLoQnNlH26JlTV1R1XRkn8Utw"/>
+</div>
+<!-- PIN Indicators -->
+<div class="flex gap-stack-lg mb-12" id="pin-display">
+<div class="pin-indicator w-4 h-4 rounded-full border-2 border-primary-fixed-dim"></div>
+<div class="pin-indicator w-4 h-4 rounded-full border-2 border-primary-fixed-dim"></div>
+<div class="pin-indicator w-4 h-4 rounded-full border-2 border-primary-fixed-dim"></div>
+<div class="pin-indicator w-4 h-4 rounded-full border-2 border-primary-fixed-dim"></div>
+</div>
+<!-- Numeric Keypad Grid -->
+<div class="grid grid-cols-3 gap-gutter-grid w-full mb-12">
+<button class="keypad-btn" onclick="addPin('1')">1</button>
+<button class="keypad-btn" onclick="addPin('2')">2</button>
+<button class="keypad-btn" onclick="addPin('3')">3</button>
+<button class="keypad-btn" onclick="addPin('4')">4</button>
+<button class="keypad-btn" onclick="addPin('5')">5</button>
+<button class="keypad-btn" onclick="addPin('6')">6</button>
+<button class="keypad-btn" onclick="addPin('7')">7</button>
+<button class="keypad-btn" onclick="addPin('8')">8</button>
+<button class="keypad-btn" onclick="addPin('9')">9</button>
+<!-- Bottom Row -->
+<button class="keypad-btn-special" onclick="toggleMenu()">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+<button class="keypad-btn" onclick="addPin('0')">0</button>
+<button class="keypad-btn-special" onclick="removePin()">
+<span class="material-symbols-outlined text-3xl">backspace</span>
+</button>
+</div>
+<!-- Footer Help Text -->
+<div class="mt-auto pb-8 text-center">
+<button class="text-primary font-label-md text-label-md hover:underline decoration-2 underline-offset-4">
+                FORGOT PIN?
+            </button>
+</div>
+</main>
+<!-- Success Modal (Hidden by default) -->
+<div class="fixed inset-0 z-[100] flex items-end justify-center p-4 bg-on-surface/20 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300" id="success-modal">
+<div class="bg-surface-container-lowest w-full max-w-sm rounded-t-xl p-8 shadow-xl translate-y-full transition-transform duration-300 ease-out" id="modal-content">
+<div class="flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-secondary-container rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary mb-2">PIN Secured</h2>
+<p class="font-body-md text-on-surface-variant mb-8">Your 4-digit security code has been set successfully for teacherOS.</p>
+<button class="w-full py-4 bg-primary text-on-primary rounded-xl font-headline-sm text-headline-sm active:scale-95 transition-all" onclick="window.location.reload()">
+                    Continue to Dashboard
+                </button>
+</div>
+</div>
+</div>
+<script>
+        let pin = "";
+        const maxPinLength = 4;
+        const indicators = document.querySelectorAll('.pin-indicator');
+        const modal = document.getElementById('success-modal');
+        const modalContent = document.getElementById('modal-content');
+
+        function updateIndicators() {
+            indicators.forEach((indicator, index) => {
+                if (index < pin.length) {
+                    indicator.classList.add('active', 'bg-primary');
+                    indicator.classList.remove('border-primary-fixed-dim');
+                } else {
+                    indicator.classList.remove('active', 'bg-primary');
+                    indicator.classList.add('border-primary-fixed-dim');
+                }
+            });
+        }
+
+        function addPin(num) {
+            if (pin.length < maxPinLength) {
+                pin += num;
+                updateIndicators();
+                
+                // Simulate processing when length reached
+                if (pin.length === maxPinLength) {
+                    setTimeout(() => {
+                        showSuccess();
+                    }, 400);
+                }
+            }
+        }
+
+        function removePin() {
+            if (pin.length > 0) {
+                pin = pin.slice(0, -1);
+                updateIndicators();
+            }
+        }
+
+        function toggleMenu() {
+            // Haptic/visual feedback for menu button
+            console.log("Menu interaction");
+        }
+
+        function showSuccess() {
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modalContent.classList.remove('translate-y-full');
+        }
+
+        // Add keyboard support
+        document.addEventListener('keydown', (e) => {
+            if (e.key >= '0' && e.key <= '9') {
+                addPin(e.key);
+            } else if (e.key === 'Backspace') {
+                removePin();
+            }
+        });
+    </script>
+</body></html>

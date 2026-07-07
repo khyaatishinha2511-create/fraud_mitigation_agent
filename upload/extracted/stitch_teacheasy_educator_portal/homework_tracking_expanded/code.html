@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TeachEasy - Homework Management</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "primary-container": "#006d5b",
+                        "surface-container-low": "#eef4ff",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#a6f2cf",
+                        "inverse-on-surface": "#eaf1ff",
+                        "secondary-fixed-dim": "#8bd6b4",
+                        "surface-bright": "#f8f9ff",
+                        "secondary-fixed": "#a6f2cf",
+                        "on-tertiary-fixed-variant": "#3d4947",
+                        "background": "#f8f9ff",
+                        "on-secondary-container": "#247155",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#00201a",
+                        "on-surface": "#121c28",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#81d6c0",
+                        "surface-container-high": "#dfe9fa",
+                        "primary-fixed": "#9df3dc",
+                        "surface-container": "#e5eeff",
+                        "tertiary-fixed-dim": "#bcc9c7",
+                        "primary": "#005344",
+                        "secondary": "#1b6b4f",
+                        "on-tertiary-container": "#d1dfdc",
+                        "on-tertiary-fixed": "#121e1c",
+                        "on-primary-fixed-variant": "#005143",
+                        "on-surface-variant": "#3e4945",
+                        "tertiary-container": "#566361",
+                        "on-secondary-fixed": "#002115",
+                        "surface-tint": "#006b59",
+                        "on-background": "#121c28",
+                        "inverse-primary": "#81d6c0",
+                        "surface-container-highest": "#d9e3f4",
+                        "tertiary-fixed": "#d7e5e2",
+                        "surface": "#f8f9ff",
+                        "tertiary": "#3e4b49",
+                        "on-secondary-fixed-variant": "#00513a",
+                        "surface-dim": "#d1dbec",
+                        "on-primary": "#ffffff",
+                        "outline": "#6e7975",
+                        "inverse-surface": "#27313e",
+                        "surface-variant": "#d9e3f4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "1.5rem",
+                        "stack-sm": "0.5rem",
+                        "margin-page": "1.25rem",
+                        "stack-md": "1rem",
+                        "gutter-grid": "1rem"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "pin-key": ["Manrope"],
+                        "body-md": ["Work Sans"],
+                        "body-lg": ["Work Sans"],
+                        "headline-sm": ["Manrope"],
+                        "label-md": ["Work Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "pin-key": ["24px", {"lineHeight": "32px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .transition-height {
+            transition: max-height 0.3s ease-out, opacity 0.2s ease-out;
+        }
+
+        .bento-card {
+            background-color: #ffffff;
+            border: 1px solid #D1FAE5;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .bento-card:active {
+            transform: scale(0.98);
+        }
+
+        .status-pill {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Floating label simulation */
+        .input-group input:focus + label,
+        .input-group input:not(:placeholder-shown) + label {
+            transform: translateY(-1.5rem) scale(0.85);
+            color: #005344;
+        }
+
+        .status-radio:checked + label {
+            opacity: 1 !important;
+            border-color: currentColor;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-[#E6F4F1] min-h-screen font-body-md text-on-surface">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full bg-surface z-50 flex justify-between items-center px-margin-page h-16 border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary active:scale-95 duration-150">arrow_back</button>
+<h1 class="font-headline-md text-headline-md text-primary">TeachEasy</h1>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant hover:bg-secondary-container p-2 rounded-full transition-colors cursor-pointer">account_circle</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-20 pb-24 px-margin-page max-w-2xl mx-auto">
+<!-- Search Section -->
+<section class="mb-stack-lg" id="class-search">
+<div class="relative w-full h-12 bg-surface-container-lowest rounded-lg border border-outline-variant flex items-center px-4 shadow-sm">
+<span class="material-symbols-outlined text-outline mr-3">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full font-body-md text-on-surface placeholder:text-outline-variant" placeholder="Search your classes..." type="text"/>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:bg-secondary-container p-1 rounded transition-colors">filter_list</span>
+</div>
+</section>
+<!-- Class List -->
+<section class="space-y-stack-sm" id="classes">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-2">Current Classes</h2>
+<!-- Class Card: UKG -->
+<div class="class-container">
+<button class="bento-card w-full rounded-xl p-4 flex items-center justify-between shadow-sm active:bg-secondary-container group" onclick="toggleStudentList('class-ukg')">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">child_care</span>
+</div>
+<div class="text-left">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">UKG</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">20 Students • No homework due</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline transition-transform duration-300" id="chevron-class-ukg">expand_more</span>
+</button>
+<div class="hidden mt-stack-sm bg-surface-container-lowest rounded-xl border border-outline-variant p-4 text-center text-on-surface-variant font-body-md" id="class-ukg">
+                    Student list loading...
+                </div>
+</div>
+<!-- Class Card: LKG -->
+<div class="class-container">
+<button class="bento-card w-full rounded-xl p-4 flex items-center justify-between shadow-sm active:bg-secondary-container group" onclick="toggleStudentList('class-lkg')">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">child_care</span>
+</div>
+<div class="text-left">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">LKG</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">18 Students • No homework due</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline transition-transform duration-300" id="chevron-class-lkg">expand_more</span>
+</button>
+<div class="hidden mt-stack-sm bg-surface-container-lowest rounded-xl border border-outline-variant p-4 text-center text-on-surface-variant font-body-md" id="class-lkg">
+                    Student list loading...
+                </div>
+</div>
+<!-- Class Card: 1st Grade -->
+<div class="class-container">
+<button class="bento-card w-full rounded-xl p-4 flex items-center justify-between shadow-sm active:bg-secondary-container group" onclick="toggleStudentList('class-1st')">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">looks_one</span>
+</div>
+<div class="text-left">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">1st Grade</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">24 Students • Homework Due: Friday</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline transition-transform duration-300" id="chevron-class-1st">expand_more</span>
+</button>
+<!-- Student List for 1st Grade (Hidden by default) -->
+<div class="hidden transition-height overflow-hidden mt-stack-sm bg-surface-container-lowest rounded-xl border border-outline-variant" id="class-1st">
+<!-- Student Search inside Class -->
+<div class="p-4 border-b border-outline-variant bg-surface-bright">
+<div class="relative w-full h-10 bg-white rounded-lg border border-outline-variant flex items-center px-3">
+<span class="material-symbols-outlined text-outline text-sm mr-2">person_search</span>
+<input class="text-sm bg-transparent border-none focus:ring-0 w-full font-body-md text-on-surface" placeholder="Filter students..." type="text"/>
+</div>
+</div>
+<div class="divide-y divide-outline-variant">
+<!-- Student Row 1 -->
+<div class="p-4 flex flex-col gap-3">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-primary font-bold text-xs shrink-0">AA</div>
+<span class="font-body-md text-on-surface font-medium">Aaron Anderson</span>
+</div>
+<div class="flex flex-col gap-2 pl-11">
+<div class="flex gap-2 w-full">
+<label class="flex-1 cursor-pointer">
+<input class="sr-only status-radio" name="status-aaron" type="radio" value="submitted"/>
+<div class="status-pill text-center py-1.5 rounded text-[11px] font-bold uppercase tracking-wider bg-primary-container text-on-primary-container border border-transparent opacity-40 hover:opacity-80">Submitted</div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="sr-only status-radio" name="status-aaron" type="radio" value="missing"/>
+<div class="status-pill text-center py-1.5 rounded text-[11px] font-bold uppercase tracking-wider bg-error-container text-on-error-container border border-transparent opacity-40 hover:opacity-80">Missing</div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="sr-only status-radio" name="status-aaron" type="radio" value="late"/>
+<div class="status-pill text-center py-1.5 rounded text-[11px] font-bold uppercase tracking-wider bg-tertiary-container text-on-tertiary-container border border-transparent opacity-40 hover:opacity-80">Late</div>
+</label>
+</div>
+<textarea class="w-full text-sm p-2 bg-surface border border-outline-variant rounded focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none" placeholder="Remarks..." rows="1"></textarea>
+</div>
+</div>
+<!-- Student Row 2 -->
+<div class="p-4 flex flex-col gap-3">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-primary font-bold text-xs shrink-0">BM</div>
+<span class="font-body-md text-on-surface font-medium">Bella Miller</span>
+</div>
+<div class="flex flex-col gap-2 pl-11">
+<div class="flex gap-2 w-full">
+<label class="flex-1 cursor-pointer">
+<input checked="" class="sr-only status-radio" name="status-bella" type="radio" value="submitted"/>
+<div class="status-pill text-center py-1.5 rounded text-[11px] font-bold uppercase tracking-wider bg-primary-container text-on-primary-container border border-transparent opacity-40 hover:opacity-80">Submitted</div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="sr-only status-radio" name="status-bella" type="radio" value="missing"/>
+<div class="status-pill text-center py-1.5 rounded text-[11px] font-bold uppercase tracking-wider bg-error-container text-on-error-container border border-transparent opacity-40 hover:opacity-80">Missing</div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="sr-only status-radio" name="status-bella" type="radio" value="late"/>
+<div class="status-pill text-center py-1.5 rounded text-[11px] font-bold uppercase tracking-wider bg-tertiary-container text-on-tertiary-container border border-transparent opacity-40 hover:opacity-80">Late</div>
+</label>
+</div>
+<textarea class="w-full text-sm p-2 bg-surface border border-outline-variant rounded focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none" placeholder="Remarks..." rows="1">Excellent work.</textarea>
+</div>
+</div>
+<!-- Student Row 3 -->
+<div class="p-4 flex flex-col gap-3">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-primary font-bold text-xs shrink-0">CW</div>
+<span class="font-body-md text-on-surface font-medium">Charlie Wright</span>
+</div>
+<div class="flex flex-col gap-2 pl-11">
+<div class="flex gap-2 w-full">
+<label class="flex-1 cursor-pointer">
+<input class="sr-only status-radio" name="status-charlie" type="radio" value="submitted"/>
+<div class="status-pill text-center py-1.5 rounded text-[11px] font-bold uppercase tracking-wider bg-primary-container text-on-primary-container border border-transparent opacity-40 hover:opacity-80">Submitted</div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="sr-only status-radio" name="status-charlie" type="radio" value="missing"/>
+<div class="status-pill text-center py-1.5 rounded text-[11px] font-bold uppercase tracking-wider bg-error-container text-on-error-container border border-transparent opacity-40 hover:opacity-80">Missing</div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input checked="" class="sr-only status-radio" name="status-charlie" type="radio" value="late"/>
+<div class="status-pill text-center py-1.5 rounded text-[11px] font-bold uppercase tracking-wider bg-tertiary-container text-on-tertiary-container border border-transparent opacity-40 hover:opacity-80">Late</div>
+</label>
+</div>
+<textarea class="w-full text-sm p-2 bg-surface border border-outline-variant rounded focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none" placeholder="Remarks..." rows="1">Submitted 2 days late.</textarea>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Class Card: 2nd Grade -->
+<div class="class-container">
+<button class="bento-card w-full rounded-xl p-4 flex items-center justify-between shadow-sm active:bg-secondary-container group" onclick="toggleStudentList('class-2nd')">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">looks_two</span>
+</div>
+<div class="text-left">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">2nd Grade</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">22 Students • Science Project</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline transition-transform duration-300" id="chevron-class-2nd">expand_more</span>
+</button>
+<div class="hidden mt-stack-sm bg-surface-container-lowest rounded-xl border border-outline-variant p-4 text-center text-on-surface-variant font-body-md" id="class-2nd">
+                    Student list loading...
+                </div>
+</div>
+<!-- Additional Classes 3 to 12 (Simplified for brevity) -->
+<div class="class-container">
+<button class="bento-card w-full rounded-xl p-4 flex items-center justify-between shadow-sm active:bg-secondary-container group" onclick="toggleStudentList('class-3rd')">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">looks_3</span>
+</div>
+<div class="text-left">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">3rd Grade</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">25 Students</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline transition-transform duration-300" id="chevron-class-3rd">expand_more</span>
+</button>
+<div class="hidden mt-stack-sm bg-surface-container-lowest rounded-xl border border-outline-variant p-4 text-center text-on-surface-variant font-body-md" id="class-3rd">Student list loading...</div>
+</div>
+<div class="class-container">
+<button class="bento-card w-full rounded-xl p-4 flex items-center justify-between shadow-sm active:bg-secondary-container group" onclick="toggleStudentList('class-4th')">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">looks_4</span>
+</div>
+<div class="text-left">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">4th Grade</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">20 Students</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline transition-transform duration-300" id="chevron-class-4th">expand_more</span>
+</button>
+<div class="hidden mt-stack-sm bg-surface-container-lowest rounded-xl border border-outline-variant p-4 text-center text-on-surface-variant font-body-md" id="class-4th">Student list loading...</div>
+</div>
+<div class="class-container">
+<button class="bento-card w-full rounded-xl p-4 flex items-center justify-between shadow-sm active:bg-secondary-container group" onclick="toggleStudentList('class-5th')">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">looks_5</span>
+</div>
+<div class="text-left">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">5th Grade</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">28 Students</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline transition-transform duration-300" id="chevron-class-5th">expand_more</span>
+</button>
+<div class="hidden mt-stack-sm bg-surface-container-lowest rounded-xl border border-outline-variant p-4 text-center text-on-surface-variant font-body-md" id="class-5th">Student list loading...</div>
+</div>
+<div class="class-container">
+<button class="bento-card w-full rounded-xl p-4 flex items-center justify-between shadow-sm active:bg-secondary-container group" onclick="toggleStudentList('class-6th')">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">looks_6</span>
+</div>
+<div class="text-left">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">6th Grade</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">30 Students</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline transition-transform duration-300" id="chevron-class-6th">expand_more</span>
+</button>
+<div class="hidden mt-stack-sm bg-surface-container-lowest rounded-xl border border-outline-variant p-4 text-center text-on-surface-variant font-body-md" id="class-6th">Student list loading...</div>
+</div>
+<div class="class-container">
+<button class="bento-card w-full rounded-xl p-4 flex items-center justify-between shadow-sm active:bg-secondary-container group" onclick="toggleStudentList('class-7th')">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div class="text-left">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">7th Grade</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">26 Students</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline transition-transform duration-300" id="chevron-class-7th">expand_more</span>
+</button>
+<div class="hidden mt-stack-sm bg-surface-container-lowest rounded-xl border border-outline-variant p-4 text-center text-on-surface-variant font-body-md" id="class-7th">Student list loading...</div>
+</div>
+<div class="class-container">
+<button class="bento-card w-full rounded-xl p-4 flex items-center justify-between shadow-sm active:bg-secondary-container group" onclick="toggleStudentList('class-8th')">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div class="text-left">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">8th Grade</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">24 Students</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline transition-transform duration-300" id="chevron-class-8th">expand_more</span>
+</button>
+<div class="hidden mt-stack-sm bg-surface-container-lowest rounded-xl border border-outline-variant p-4 text-center text-on-surface-variant font-body-md" id="class-8th">Student list loading...</div>
+</div>
+<div class="class-container">
+<button class="bento-card w-full rounded-xl p-4 flex items-center justify-between shadow-sm active:bg-secondary-container group" onclick="toggleStudentList('class-9th')">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div class="text-left">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">9th Grade</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">28 Students</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline transition-transform duration-300" id="chevron-class-9th">expand_more</span>
+</button>
+<div class="hidden mt-stack-sm bg-surface-container-lowest rounded-xl border border-outline-variant p-4 text-center text-on-surface-variant font-body-md" id="class-9th">Student list loading...</div>
+</div>
+<div class="class-container">
+<button class="bento-card w-full rounded-xl p-4 flex items-center justify-between shadow-sm active:bg-secondary-container group" onclick="toggleStudentList('class-10th')">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div class="text-left">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">10th Grade</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">32 Students</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline transition-transform duration-300" id="chevron-class-10th">expand_more</span>
+</button>
+<div class="hidden mt-stack-sm bg-surface-container-lowest rounded-xl border border-outline-variant p-4 text-center text-on-surface-variant font-body-md" id="class-10th">Student list loading...</div>
+</div>
+<div class="class-container">
+<button class="bento-card w-full rounded-xl p-4 flex items-center justify-between shadow-sm active:bg-secondary-container group" onclick="toggleStudentList('class-11th')">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div class="text-left">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">11th Grade</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">25 Students</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline transition-transform duration-300" id="chevron-class-11th">expand_more</span>
+</button>
+<div class="hidden mt-stack-sm bg-surface-container-lowest rounded-xl border border-outline-variant p-4 text-center text-on-surface-variant font-body-md" id="class-11th">Student list loading...</div>
+</div>
+<div class="class-container">
+<button class="bento-card w-full rounded-xl p-4 flex items-center justify-between shadow-sm active:bg-secondary-container group" onclick="toggleStudentList('class-12th')">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div class="text-left">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">12th Grade</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">22 Students</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline transition-transform duration-300" id="chevron-class-12th">expand_more</span>
+</button>
+<div class="hidden mt-stack-sm bg-surface-container-lowest rounded-xl border border-outline-variant p-4 text-center text-on-surface-variant font-body-md" id="class-12th">Student list loading...</div>
+</div>
+</section>
+<!-- Aesthetic Divider / Decor -->
+<div class="mt-stack-lg py-8 opacity-20">
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 bg-surface shadow-lg rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-1" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">school</span>
+<span class="font-label-md text-label-md">Classes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-1" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Students</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-1" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-md text-label-md">Schedule</span>
+</a>
+</nav>
+<!-- Floating Action Button -->
+<button class="fixed right-6 bottom-20 w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center active:scale-90 transition-transform duration-150 z-40">
+<span class="material-symbols-outlined">add_task</span>
+</button>
+<script>
+        function toggleStudentList(id) {
+            const list = document.getElementById(id);
+            const chevron = document.getElementById('chevron-' + id);
+            
+            // Toggle Visibility
+            if (list.classList.contains('hidden')) {
+                list.classList.remove('hidden');
+                // Small delay to allow transition if height was fixed, but here we just toggle display
+                chevron.style.transform = 'rotate(180deg)';
+                
+                // Close others (accordion style)
+                const allLists = document.querySelectorAll('[id]:not(#'+id+'):not([id^="chevron"])');
+                allLists.forEach(l => {
+                    if (l.id !== 'class-search' && l.id !== 'classes' && !l.classList.contains('hidden') && l.id.startsWith('class-')) {
+                        l.classList.add('hidden');
+                        const otherChevron = document.getElementById('chevron-' + l.id);
+                        if(otherChevron) otherChevron.style.transform = 'rotate(0deg)';
+                    }
+                });
+            } else {
+                list.classList.add('hidden');
+                chevron.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Micro-interaction for textareas
+        document.querySelectorAll('textarea').forEach(tx => {
+            tx.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = (this.scrollHeight) + 'px';
+            });
+        });
+    </script>
+</body></html>

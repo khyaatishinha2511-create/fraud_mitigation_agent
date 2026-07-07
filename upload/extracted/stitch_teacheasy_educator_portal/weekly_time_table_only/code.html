@@ -1,0 +1,255 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>TeachEasy - Educator Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ruled-paper {
+            background-color: #ffffff;
+            background-image: 
+                linear-gradient(#e5e7eb 1px, transparent 1px),
+                linear-gradient(90deg, rgba(239, 68, 68, 0.2) 1px, transparent 1px);
+            background-size: 100% 2rem, 100% 100%;
+            background-position: 0 1.5rem, 3.5rem 0;
+            line-height: 2rem;
+            padding-left: 4.5rem;
+            padding-top: 1.5rem;
+            min-height: 80vh;
+            outline: none;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #006b59;
+            border-radius: 10px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(209, 250, 229, 0.5);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error": "#ffffff",
+                      "primary-container": "#006d5b",
+                      "surface-container-low": "#eef4ff",
+                      "error-container": "#ffdad6",
+                      "secondary-container": "#a6f2cf",
+                      "inverse-on-surface": "#eaf1ff",
+                      "secondary-fixed-dim": "#8bd6b4",
+                      "surface-bright": "#f8f9ff",
+                      "secondary-fixed": "#a6f2cf",
+                      "on-tertiary-fixed-variant": "#3d4947",
+                      "background": "#f8f9ff",
+                      "on-secondary-container": "#247155",
+                      "error": "#ba1a1a",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed": "#00201a",
+                      "on-surface": "#121c28",
+                      "on-error-container": "#93000a",
+                      "primary-fixed-dim": "#81d6c0",
+                      "surface-container-high": "#dfe9fa",
+                      "primary-fixed": "#9df3dc",
+                      "surface-container": "#e5eeff",
+                      "tertiary-fixed-dim": "#bcc9c7",
+                      "primary": "#005344",
+                      "secondary": "#1b6b4f",
+                      "on-tertiary-container": "#d1dfdc",
+                      "on-tertiary-fixed": "#121e1c",
+                      "on-primary-fixed-variant": "#005143",
+                      "on-surface-variant": "#3e4945",
+                      "tertiary-container": "#566361",
+                      "on-secondary-fixed": "#002115",
+                      "surface-tint": "#006b59",
+                      "on-background": "#121c28",
+                      "inverse-primary": "#81d6c0",
+                      "surface-container-highest": "#d9e3f4",
+                      "tertiary-fixed": "#d7e5e2",
+                      "surface": "#f8f9ff",
+                      "tertiary": "#3e4b49",
+                      "on-secondary-fixed-variant": "#00513a",
+                      "surface-dim": "#d1dbec",
+                      "on-primary": "#ffffff",
+                      "outline": "#6e7975",
+                      "inverse-surface": "#27313e",
+                      "surface-variant": "#d9e3f4"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-lg": "1.5rem",
+                      "stack-sm": "0.5rem",
+                      "margin-page": "1.25rem",
+                      "stack-md": "1rem",
+                      "gutter-grid": "1rem"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Manrope"],
+                      "headline-md": ["Manrope"],
+                      "pin-key": ["Manrope"],
+                      "body-md": ["Work Sans"],
+                      "body-lg": ["Work Sans"],
+                      "headline-sm": ["Manrope"],
+                      "label-md": ["Work Sans"]
+              },
+              "fontSize": {
+                      "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                      "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "pin-key": ["24px", {"lineHeight": "32px", "fontWeight": "400"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md mb-20 overflow-x-hidden">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full bg-surface dark:bg-surface-container z-50 flex justify-between items-center px-margin-page h-16 border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary dark:text-primary-fixed active:scale-95 duration-150 p-2 rounded-full hover:bg-secondary-container transition-colors">arrow_back</button>
+<h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed font-extrabold tracking-tight">TeachEasy</h1>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed p-2 rounded-full hover:bg-secondary-container transition-colors cursor-pointer">account_circle</span>
+</div>
+</header>
+<main class="pt-20 px-margin-page space-y-stack-lg max-w-5xl mx-auto">
+<!-- Welcome / Profile Quick Setup -->
+<!-- Time Table Section -->
+<section class="space-y-stack-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Weekly Time Table</h2>
+<div class="hidden md:flex gap-2">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-label-md font-label-md">Active Term</span>
+</div>
+</div>
+<div class="glass-card rounded-xl shadow-sm overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse min-w-[800px]">
+<thead>
+<tr class="bg-surface-container-high border-b border-outline-variant">
+<th class="p-4 font-headline-sm text-headline-sm text-primary sticky left-0 bg-surface-container-high z-10">Subjects</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant text-center">I</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant text-center">II</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant text-center">III</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant text-center">IV</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant text-center">V</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant text-center">VI</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant text-center">VII</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant text-center">VIII</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant text-center">IX</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="p-4 font-body-lg text-body-lg font-semibold sticky left-0 bg-white group-hover:bg-surface-container z-10 border-r border-outline-variant">Mathematics</td>
+<td class="p-2"><div class="rounded-lg bg-surface-container-low border border-dashed border-outline p-4 h-12"></div></td>
+<td class="p-2"><div class="rounded-lg bg-primary-container text-on-primary-container p-2 text-center text-label-md">Grade 10A</div></td>
+<td class="p-2"><div class="rounded-lg bg-surface-container-low border border-dashed border-outline p-4 h-12"></div></td>
+<td class="p-2"><div class="rounded-lg bg-secondary-container text-on-secondary-container p-2 text-center text-label-md">Grade 9B</div></td>
+<td class="p-2"><div class="rounded-lg bg-surface-container-low border border-dashed border-outline p-4 h-12"></div></td>
+<td class="p-2"><div class="rounded-lg bg-surface-container-low border border-dashed border-outline p-4 h-12"></div></td>
+<td class="p-2"><div class="rounded-lg bg-primary-container text-on-primary-container p-2 text-center text-label-md">Grade 10C</div></td>
+<td class="p-2"><div class="rounded-lg bg-surface-container-low border border-dashed border-outline p-4 h-12"></div></td>
+<td class="p-2"><div class="rounded-lg bg-surface-container-low border border-dashed border-outline p-4 h-12"></div></td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="p-4 font-body-lg text-body-lg font-semibold sticky left-0 bg-white group-hover:bg-surface-container z-10 border-r border-outline-variant">Science</td>
+<td class="p-2"><div class="rounded-lg bg-secondary-container text-on-secondary-container p-2 text-center text-label-md">Grade 8A</div></td>
+<td class="p-2"><div class="rounded-lg bg-surface-container-low border border-dashed border-outline p-4 h-12"></div></td>
+<td class="p-2"><div class="rounded-lg bg-primary-container text-on-primary-container p-2 text-center text-label-md">Grade 8B</div></td>
+<td class="p-2"><div class="rounded-lg bg-surface-container-low border border-dashed border-outline p-4 h-12"></div></td>
+<td class="p-2"><div class="rounded-lg bg-surface-container-low border border-dashed border-outline p-4 h-12"></div></td>
+<td class="p-2"><div class="rounded-lg bg-secondary-container text-on-secondary-container p-2 text-center text-label-md">Grade 7A</div></td>
+<td class="p-2"><div class="rounded-lg bg-surface-container-low border border-dashed border-outline p-4 h-12"></div></td>
+<td class="p-2"><div class="rounded-lg bg-surface-container-low border border-dashed border-outline p-4 h-12"></div></td>
+<td class="p-2"><div class="rounded-lg bg-primary-container text-on-primary-container p-2 text-center text-label-md">Lab</div></td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="p-4 font-body-lg text-body-lg font-semibold sticky left-0 bg-white group-hover:bg-surface-container z-10 border-r border-outline-variant">History</td>
+<td class="p-2"><div class="rounded-lg bg-surface-container-low border border-dashed border-outline p-4 h-12"></div></td>
+<td class="p-2"><div class="rounded-lg bg-surface-container-low border border-dashed border-outline p-4 h-12"></div></td>
+<td class="p-2"><div class="rounded-lg bg-secondary-container text-on-secondary-container p-2 text-center text-label-md">Grade 12</div></td>
+<td class="p-2"><div class="rounded-lg bg-primary-container text-on-primary-container p-2 text-center text-label-md">Grade 11</div></td>
+<td class="p-2"><div class="rounded-lg bg-surface-container-low border border-dashed border-outline p-4 h-12"></div></td>
+<td class="p-2"><div class="rounded-lg bg-surface-container-low border border-dashed border-outline p-4 h-12"></div></td>
+<td class="p-2"><div class="rounded-lg bg-surface-container-low border border-dashed border-outline p-4 h-12"></div></td>
+<td class="p-2"><div class="rounded-lg bg-secondary-container text-on-secondary-container p-2 text-center text-label-md">Revision</div></td>
+<td class="p-2"><div class="rounded-lg bg-surface-container-low border border-dashed border-outline p-4 h-12"></div></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex flex-wrap gap-4 pt-2">
+<button class="flex items-center gap-2 px-6 py-2 bg-surface-container-highest text-primary rounded-lg font-label-md text-label-md hover:bg-secondary-container transition-all active:scale-95 shadow-sm">
+<span class="material-symbols-outlined text-base">add</span>
+                    Add new subject
+                </button><button class="flex items-center gap-2 px-6 py-2 bg-error-container text-on-error-container rounded-lg font-label-md text-label-md hover:opacity-90 transition-all active:scale-95 shadow-sm">
+<span class="material-symbols-outlined text-base">delete</span>
+                    Delete Subject
+                </button>
+<button class="flex items-center gap-2 px-6 py-2 bg-surface-container-highest text-primary rounded-lg font-label-md text-label-md hover:bg-secondary-container transition-all active:scale-95 shadow-sm">
+<span class="material-symbols-outlined text-base">save</span>
+                    Save Changes
+                </button>
+</div>
+</section>
+<!-- Your Notes Section -->
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 bg-surface dark:bg-surface-container-lowest shadow-[0_-2px_10px_rgba(0,0,0,0.05)] rounded-t-xl h-16">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline active:opacity-80 transition-all hover:bg-surface-container-high dark:hover:bg-surface-container-highest p-2 rounded-xl" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline active:opacity-80 transition-all hover:bg-surface-container-high dark:hover:bg-surface-container-highest p-2 rounded-xl" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-label-md text-label-md mt-1">Classes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline active:opacity-80 transition-all hover:bg-surface-container-high dark:hover:bg-surface-container-highest p-2 rounded-xl" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md mt-1">Students</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-on-secondary-container text-on-secondary-container dark:text-secondary-container rounded-full px-4 py-1 active:opacity-80 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span class="font-label-md text-label-md mt-1">Schedule</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for the ruled paper
+        const editor = document.querySelector('.ruled-paper');
+        editor.addEventListener('focus', () => {
+            editor.parentElement.classList.add('ring-2', 'ring-primary-container', 'border-primary');
+        });
+        editor.addEventListener('blur', () => {
+            editor.parentElement.classList.remove('ring-2', 'ring-primary-container', 'border-primary');
+        });
+
+        // Toggle dark mode (optional extra)
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+        }
+    </script>
+
+
+</body></html>
